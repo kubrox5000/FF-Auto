@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0A0A0B;
+  --foreground: #E8E4DE;
+  --card: #111114;
+  --card-foreground: #E8E4DE;
+  --popover: #111114;
+  --popover-foreground: #E8E4DE;
+  --primary: #F5A623;
+  --primary-foreground: #0A0A0B;
+  --secondary: #1A1A1F;
+  --secondary-foreground: #E8E4DE;
+  --muted: #1A1A1F;
+  --muted-foreground: #A8A298;
+  --accent: #FF6B2B;
+  --accent-foreground: #0A0A0B;
+  --destructive: #ef4444;
+  --destructive-foreground: #fff;
+  --border: #1F1F24;
+  --input: #1A1A1F;
+  --ring: #F5A623;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #0A0A0B;
+    color: #E8E4DE;
+  }
+}
+
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(245, 166, 35, 0.3), 0 0 40px rgba(245, 166, 35, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(245, 166, 35, 0.5), 0 0 60px rgba(245, 166, 35, 0.2); }
+}
+
+@keyframes diamond-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(3deg); }
+  66% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-glow {
+  animation: gold-pulse 2.5s ease-in-out infinite;
+}
+
+.diamond-float {
+  animation: diamond-float 4s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #F5A623, #FFD700, #FF6B2B, #F5A623);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.card-gaming {
+  background: linear-gradient(135deg, #111114 0%, #1A1A1F 100%);
+  border: 1px solid #1F1F24;
+  transition: all 0.3s ease;
+}
+
+.card-gaming:hover {
+  border-color: rgba(245, 166, 35, 0.4);
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.1), 0 4px 24px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+}
+
+.card-gaming.selected {
+  border-color: #F5A623;
+  box-shadow: 0 0 25px rgba(245, 166, 35, 0.25), 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #F5A623, #FF6B2B);
+  color: #0A0A0B;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #FFD700, #F5A623);
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.4);
+  transform: translateY(-1px);
+}
+
+.hero-bg {
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 166, 35, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(255, 107, 43, 0.06) 0%, transparent 50%),
+    #0A0A0B;
+}
+
+nextjs-portal {
+  display: none !important;
+}

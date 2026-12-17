@@ -1,0 +1,27 @@
+export const SITE_CONFIG = {
+  name: 'FF Diamond',
+  address: {
+    street: '3215 Tenmile',
+    city: 'Norfolk',
+    state: 'VA',
+    stateFull: 'Virginia',
+    zip: '23513',
+    country: 'United States',
+    cityAr: 'نورفولك، فيرجينيا',
+    countryAr: 'الولايات المتحدة',
+    cityFr: 'Norfolk, Virginie',
+    countryFr: 'États-Unis',
+    cityPt: 'Norfolk, Virgínia',
+    countryPt: 'Estados Unidos',
+  },
+  phone: '+1 339 746 3729',
+  whatsapp: '13397463729',
+  email: 'support@ffdiamond.com',
+  workingHours: {
+    ar: 'الأحد – الجمعة: 9:00 – 22:00',
+    en: 'Sun – Fri: 9:00 AM – 10:00 PM',
+    fr: 'Dim – Ven: 9h00 – 22h00',
+    es: 'Dom – Vie: 9:00 – 22:00',
+    pt: 'Dom – Sex: 9h00 – 22h00',
+  },
+};
